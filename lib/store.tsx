@@ -48,6 +48,8 @@ type Store = {
   ubahStatus: (id: string, status: SurveyStatus) => void;
   kirimRespons: (surveyId: string, r: Omit<Response, "id" | "surveyId" | "waktu">) => void;
   surveiSaya: Survey[];
+  trialTerpakai: number;
+  sisaTrial: number;
   statistik: {
     jumlahSurvei: number;
     jumlahRespons: number;
@@ -70,11 +72,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [hydrated, setHydrated] = useState(false);
   const [surveys, setSurveys] = useState<Survey[]>(seedSurveys);
+  const [trial, setTrial] = useState<Record<string, number>>({});
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem("validasa.user");
       if (raw) setUser(JSON.parse(raw));
+      const t = localStorage.getItem("validasa.trial");
+      if (t) setTrial(JSON.parse(t));
     } catch {}
     setHydrated(true);
   }, []);
@@ -139,8 +144,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       respons: [],
     };
     setSurveys((prev) => [s, ...prev]);
+    const uid = user?.id || "ext";
+    setTrial((prev) => ({ ...prev, [uid]: (prev[uid] || 0) + 1 }));
+    try { localStorage.setItem("validasa.trial", JSON.stringify({ ...trial, [uid]: (trial[uid] || 0) + 1 })); } catch {}
     return id;
   };
+
+  const trialTerpakai = user ? trial[user.id] || 0 : 0;
+  const sisaTrial = Math.max(0, 3 - trialTerpakai);
 
   const ubahStatus: Store["ubahStatus"] = (id, status) =>
     setSurveys((prev) => prev.map((s) => (s.id === id ? { ...s, status } : s)));
@@ -189,6 +200,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     ubahStatus,
     kirimRespons,
     surveiSaya,
+    trialTerpakai,
+    sisaTrial,
     statistik,
   };
 

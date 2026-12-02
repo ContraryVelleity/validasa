@@ -18,7 +18,7 @@ const jenisLabel: Record<QuestionType, string> = {
 };
 
 export default function BuatSurvei() {
-  const { buatSurvei, ubahStatus } = useStore();
+  const { buatSurvei, ubahStatus, sisaTrial } = useStore();
   const [step, setStep] = useState(0);
   const [judul, setJudul] = useState("");
   const [hipotesis, setHipotesis] = useState("");
@@ -27,6 +27,8 @@ export default function BuatSurvei() {
   const [hargaMax, setHargaMax] = useState("25000");
   const [pertanyaan, setPertanyaan] = useState<Question[]>(templatePertanyaan.map((q) => ({ ...q })));
   const [tautan, setTautan] = useState("");
+  const [bayar, setBayar] = useState(false);
+  const [memproses, setMemproses] = useState(false);
 
   const ubahPertanyaan = (id: string, patch: Partial<Question>) =>
     setPertanyaan((prev) => prev.map((q) => (q.id === id ? { ...q, ...patch } : q)));
@@ -52,10 +54,35 @@ export default function BuatSurvei() {
     setStep(3);
   };
 
+  const bayarDanTerbitkan = () => {
+    setMemproses(true);
+    setTimeout(() => {
+      setMemproses(false);
+      setBayar(false);
+      terbitkan();
+    }, 1200);
+  };
+
   return (
     <div className="mx-auto max-w-[720px]">
       <h1 className="font-display text-3xl font-semibold tracking-tight text-ink">Buat survei</h1>
       <p className="mt-1 text-muted">Tiga langkah singkat. Dari hipotesis rasa sampai tautan yang siap dibagikan.</p>
+
+      {/* status trial / harga */}
+      <div className="mt-3 inline-flex items-center gap-2 rounded-pill border border-rule bg-paper-2 px-3 py-1 text-xs">
+        {sisaTrial > 0 ? (
+          <>
+            <Badge variant="aktif">Trial</Badge>
+            <span className="text-muted">{sisaTrial} dari 3 survei pertama gratis tersisa</span>
+          </>
+        ) : (
+          <>
+            <span className="text-muted">Survei berikutnya</span>
+            <span className="figure text-ink">{rupiah(30000)}</span>
+            <span className="text-muted">/ survei</span>
+          </>
+        )}
+      </div>
 
       {/* indikator langkah */}
       <div className="mt-8">
@@ -183,7 +210,7 @@ export default function BuatSurvei() {
                 {step < 2 ? (
                   <Button size="lg" onClick={() => setStep((s) => s + 1)}>Lanjut <Arrow /></Button>
                 ) : (
-                  <Button size="lg" onClick={terbitkan}>Terbitkan survei <Arrow /></Button>
+                  <Button size="lg" onClick={() => (sisaTrial > 0 ? terbitkan() : setBayar(true))}>Terbitkan survei <Arrow /></Button>
                 )}
               </div>
             </>
@@ -192,6 +219,31 @@ export default function BuatSurvei() {
       </Card>
 
       {step === 1 ? <Alert className="mt-4">Tips: hindari pertanyaan yang menggiring, seperti "enak, kan?". Tanyakan rasa yang dicari, ekspektasi, harga wajar, dan alasannya.</Alert> : null}
+
+      {/* Modal pembayaran survei (tersimulasi) */}
+      {bayar ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4" role="dialog" aria-modal="true" aria-label="Bayar survei">
+          <Card className="w-full max-w-[420px]">
+            <CardContent className="p-6">
+              <h2 className="title" style={{ fontSize: "1.3rem" }}>Terbitkan survei</h2>
+              <p className="muted mt-1 text-sm">3 survei pertama gratis sudah habis. Untuk survei berikutnya, biayanya {rupiah(30000)} per survei.</p>
+
+              <div className="mt-4 rounded-[12px] border border-rule bg-paper-2 p-4">
+                <div className="flex items-baseline justify-between">
+                  <span className="text-sm text-muted">Biaya terbitkan 1 survei</span>
+                  <span className="figure text-2xl text-ink">{rupiah(30000)}</span>
+                </div>
+                <div className="mt-2 text-xs text-muted">Pembayaran aman via QRIS / transfer bank.</div>
+              </div>
+
+              <Button size="lg" className="mt-4 w-full" onClick={bayarDanTerbitkan} disabled={memproses}>
+                {memproses ? "Memproses pembayaran…" : `Bayar ${rupiah(30000)} & Terbitkan`}
+              </Button>
+              <Button variant="ghost" className="mt-2 w-full" onClick={() => setBayar(false)} disabled={memproses}>Batal</Button>
+            </CardContent>
+          </Card>
+        </div>
+      ) : null}
     </div>
   );
 }
