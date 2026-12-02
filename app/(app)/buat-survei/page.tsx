@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useStore, templatePertanyaan } from "@/lib/store";
 import { Card, CardContent, Button, Input, Field, Textarea, Select, Badge, Alert, Separator } from "@/components/ui";
-import { GsapFade as Fade } from "@/components/gsap";
+import { Fade } from "@/components/anim";
 import { Arrow, Check } from "@/components/icons";
 import { rupiah, cn } from "@/lib/utils";
 import type { Question, QuestionType } from "@/lib/data";

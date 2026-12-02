@@ -1,5 +1,5 @@
 import ContourMap from "@/components/ContourMap";
-import { ScrollReveal as Reveal, SplitReveal, GsapHero } from "@/components/gsap";
+import { ScrollReveal as Reveal, SplitReveal, HeroEntrance } from "@/components/anim";
 import { Arrow, IconDrop, IconTag, IconChat } from "@/components/icons";
 import { Button, Badge } from "@/components/ui";
 import { AppFrame, QuestionMock, CompareMock, ScoreMock, StepsMock, DecisionMock, ResultMock, PanelMock } from "@/components/product-ui";
@@ -105,7 +105,7 @@ export default function Home() {
       <section className="hero">
         <ContourMap />
         <div className="wrap hero__grid">
-          <GsapHero>
+          <HeroEntrance>
             <span className="hero__tag" data-hero><span className="notebook__dot" /> Survei menjadi keputusan</span>
             <SplitReveal as="h1" className="display" style={{ marginTop: "var(--space-lg)" }}>Rasa yang dibaca, bukan ditebak.</SplitReveal>
             <p className="lead" data-hero style={{ marginTop: "var(--space-lg)" }}>
@@ -119,7 +119,7 @@ export default function Home() {
               <Button href="/daftar" size="lg">Mulai validasi sekarang <Arrow /></Button>
               <Button href="/cara-kerja" variant="secondary" size="lg">Lihat cara kerja</Button>
             </div>
-          </GsapHero>
+          </HeroEntrance>
           <Reveal delay={0.12}>
             <DecisionCard />
           </Reveal>

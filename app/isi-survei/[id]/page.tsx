@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useStore } from "@/lib/store";
 import { Logo } from "@/components/shells";
 import { Card, CardContent, Button, Field, Input, Textarea, Alert, Separator, Badge } from "@/components/ui";
-import { GsapFade as Fade } from "@/components/gsap";
+import { Fade } from "@/components/anim";
 import { Check } from "@/components/icons";
 import { rupiah, cn } from "@/lib/utils";
 import type { Response } from "@/lib/data";

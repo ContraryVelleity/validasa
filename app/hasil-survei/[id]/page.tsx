@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useStore } from "@/lib/store";
 import { Logo } from "@/components/shells";
 import { Card, CardContent, Button, Badge, Progress, Separator } from "@/components/ui";
-import { ScrollReveal as Reveal } from "@/components/gsap";
+import { ScrollReveal as Reveal } from "@/components/anim";
 import { hitungFit } from "@/lib/data";
 import { rupiah, tanggal, cn } from "@/lib/utils";
 

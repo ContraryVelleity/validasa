@@ -1,4 +1,4 @@
-import { ScrollReveal as Reveal } from "@/components/gsap";
+import { ScrollReveal as Reveal } from "@/components/anim";
 import { Arrow, IconGauge, IconTag, IconChat } from "@/components/icons";
 import { Button, Badge, Card, CardContent, Progress, Separator } from "@/components/ui";
 import { buktiSurvei, insightUtama } from "@/lib/data";
