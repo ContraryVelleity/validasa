@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/motion";
+import { ScrollReveal as Reveal } from "@/components/gsap";
 import { Check, Cross, Arrow } from "@/components/icons";
 import { Button, Badge, Separator } from "@/components/ui";
 import Link from "next/link";

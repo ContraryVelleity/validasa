@@ -1,5 +1,5 @@
 import ContourMap from "@/components/ContourMap";
-import { Reveal } from "@/components/motion";
+import { ScrollReveal as Reveal, SplitReveal, GsapHero } from "@/components/gsap";
 import { Arrow, IconDrop, IconTag, IconChat } from "@/components/icons";
 import { Button, Badge } from "@/components/ui";
 import { AppFrame, QuestionMock, CompareMock, ScoreMock, StepsMock, DecisionMock, ResultMock, PanelMock } from "@/components/product-ui";
@@ -105,21 +105,21 @@ export default function Home() {
       <section className="hero">
         <ContourMap />
         <div className="wrap hero__grid">
-          <Reveal>
-            <span className="hero__tag"><span className="notebook__dot" /> Survei menjadi keputusan</span>
-            <h1 className="display" style={{ marginTop: "var(--space-lg)" }}>Rasa yang dibaca, bukan ditebak.</h1>
-            <p className="lead" style={{ marginTop: "var(--space-lg)" }}>
+          <GsapHero>
+            <span className="hero__tag" data-hero><span className="notebook__dot" /> Survei menjadi keputusan</span>
+            <SplitReveal as="h1" className="display" style={{ marginTop: "var(--space-lg)" }}>Rasa yang dibaca, bukan ditebak.</SplitReveal>
+            <p className="lead" data-hero style={{ marginTop: "var(--space-lg)" }}>
               Laboratorium validasi citarasa untuk UMKM F&B. Uji rasa, harga, dan konsep ke
               target pasar sebelum biaya produksi massal membengkak.
             </p>
-            <p className="label" style={{ marginTop: "var(--space-md)" }}>
+            <p className="label" data-hero style={{ marginTop: "var(--space-md)" }}>
               Bukan marketplace. Bukan kasir. Bukan formulir survei umum.
             </p>
-            <div className="hero__actions">
+            <div className="hero__actions" data-hero>
               <Button href="/daftar" size="lg">Mulai validasi sekarang <Arrow /></Button>
               <Button href="/cara-kerja" variant="secondary" size="lg">Lihat cara kerja</Button>
             </div>
-          </Reveal>
+          </GsapHero>
           <Reveal delay={0.12}>
             <DecisionCard />
           </Reveal>
