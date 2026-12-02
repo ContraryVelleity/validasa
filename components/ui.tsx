@@ -47,7 +47,7 @@ Button.displayName = "Button";
 
 /* ── Card (border, no shadow) ────────────────────────── */
 export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("rounded-card border border-rule bg-paper-2", className)} {...props} />;
+  return <div data-card className={cn("rounded-card border border-rule bg-paper-2", className)} {...props} />;
 }
 export function CardHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return <div className={cn("flex flex-col gap-1 p-6", className)} {...props} />;

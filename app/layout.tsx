@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { StoreProvider } from "@/lib/store";
+import { GsapMicroAll, GsapCardStagger } from "@/components/gsap";
 import "./globals.css";
 
 const geist = Geist({
@@ -38,7 +39,11 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`${geist.variable} ${geistMono.variable} bg-paper text-ink font-body antialiased`}
       >
-        <StoreProvider>{children}</StoreProvider>
+        <StoreProvider>
+          <GsapMicroAll />
+          <GsapCardStagger />
+          {children}
+        </StoreProvider>
       </body>
     </html>
   );

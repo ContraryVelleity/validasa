@@ -18,6 +18,7 @@ import {
   type ElementType,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -192,4 +193,107 @@ export function CountUp({
       {teks}
     </span>
   );
+}
+
+/* ── Stagger entrance untuk grup (kartu, list, form) — anak langsung ────── */
+export function GsapStagger({
+  children,
+  className,
+  style,
+  delay = 0,
+  y = 18,
+  stagger = 0.07,
+  duration = 0.6,
+}: {
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+  delay?: number;
+  y?: number;
+  stagger?: number;
+  duration?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useGSAP(
+    () => {
+      const kids = ref.current ? Array.from(ref.current.children) : [];
+      if (!kids.length) return;
+      gsap.from(kids, { opacity: 0, y, duration, ease: "power2.out", stagger, delay });
+    },
+    { scope: ref },
+  );
+  return (
+    <div ref={ref} className={className} style={style}>
+      {children}
+    </div>
+  );
+}
+
+/* ── Fade (pengganti motion.tsx) — fade-rise halus saat mount ───────────── */
+export function GsapFade({
+  k,
+  children,
+  className,
+  style,
+}: {
+  k?: number | string;
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const delay = typeof k === "number" ? k * 0.08 : 0;
+  useGSAP(
+    () => {
+      gsap.from(ref.current, { opacity: 0, y: 10, duration: 0.5, ease: "power2.out", delay });
+    },
+    { scope: ref },
+  );
+  return (
+    <div ref={ref} className={className} style={style}>
+      {children}
+    </div>
+  );
+}
+
+/* ── Micro-hover global: semua tombol / [data-micro] / [data-card] ─────── */
+export function GsapMicroAll() {
+  const pathname = usePathname();
+  useGSAP(
+    () => {
+      const els = gsap.utils.toArray<HTMLElement>("button, a.rounded-pill, [data-micro], [data-card]");
+      const offs = els.map((el) => {
+        const masuk = () => gsap.to(el, { y: -2, scale: 1.012, duration: 0.22, ease: "power2.out", overwrite: "auto" });
+        const keluar = () => gsap.to(el, { y: 0, scale: 1, duration: 0.28, ease: "power2.out", overwrite: "auto" });
+        el.addEventListener("mouseenter", masuk);
+        el.addEventListener("mouseleave", keluar);
+        el.addEventListener("focusin", masuk);
+        el.addEventListener("focusout", keluar);
+        return () => {
+          el.removeEventListener("mouseenter", masuk);
+          el.removeEventListener("mouseleave", keluar);
+          el.removeEventListener("focusin", masuk);
+          el.removeEventListener("focusout", keluar);
+          gsap.killTweensOf(el);
+        };
+      });
+      return () => offs.forEach((o) => o());
+    },
+    { dependencies: [pathname] },
+  );
+  return null;
+}
+
+/* ── Stagger semua kartu ([data-card]) saat pindah halaman ─────────────── */
+export function GsapCardStagger() {
+  const pathname = usePathname();
+  useGSAP(
+    () => {
+      const cards = gsap.utils.toArray<HTMLElement>("[data-card]");
+      if (!cards.length) return;
+      gsap.from(cards, { opacity: 0, y: 18, duration: 0.55, stagger: 0.07, ease: "power2.out" });
+    },
+    { dependencies: [pathname] },
+  );
+  return null;
 }
